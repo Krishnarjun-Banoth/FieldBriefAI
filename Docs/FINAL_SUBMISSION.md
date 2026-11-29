@@ -1,37 +1,41 @@
-# FieldBrief AI — submission copy for founder review
+# FieldBrief AI — submission summary and current access disclosure
 
-Status: internal draft for founder review, not submitted. Live cloud and one genuine hybrid stress case passed; the organizer confirmed no extension; independent judge cloud access is not certified.
+Status: Devpost draft prepared; final review requested before submission. No final submission confirmation has been observed.
 
-## Project name and tagline
+## Project and audience
 
-FieldBrief AI — Turn field visits into reviewed reports and clear follow-ups.
+CHIMJA FieldBriefAI helps maintenance teams returning to customer sites turn rough iPhone notes into reviewed briefs and evidence-linked follow-ups. Site history connects what was observed, what was promised and what remains open.
 
-## Problem and audience
+## Product workflow
 
-Maintenance teams returning to customer sites need to remember what was observed, what was promised, and what remains open. Rough notes and separate reports make that continuity difficult. FieldBrief AI is an iPhone prototype that keeps reviewed visit briefs and follow-ups together under each site.
+Generate and edit structured briefs; remove unsupported suggested actions; save visits under a site; compare current notes with the latest summary and up to eight open follow-ups; review evidence before explicitly confirming completion against a later visit. Preserve prior reports and completion/reopen history, share PDFs, and export or restore history through Files. Restore replaces history after preview.
 
-## What it does
+## Hybrid implementation
 
-Generate an editable structured brief from field notes, save it to a site, revisit earlier reports, track follow-ups, record completion evidence against a later visit, share a PDF, and export or restore history through Files. Optional comparison uses the latest saved summary and up to eight open follow-ups. The app proposes changes and completion candidates; the user reviews them, saves the visit, and confirms each completion. Previous reports remain intact.
+All real inference in the current build uses Firebase AI Logic. Apple Foundation Models provides the on-device path. Cloud permission is off by default; after explicit consent the ordinary hybrid session prefers the Apple system model and falls back to Gemini when primary inference fails. App Check protects cloud calls. Optional prior-visit comparison is disclosed in cloud consent. Missing Firebase configuration blocks generation. Firebase initialization/attestation can communicate with services even when cloud inference is off.
 
-## Firebase AI Logic and hybrid architecture
+## Verified evidence
 
-With Firebase configured, on-device generation uses Apple Foundation Models through Firebase AI Logic. Cloud fallback is off by default. After explicit permission, a Firebase AI Logic hybrid session uses the Apple system model first and Gemini as secondary. App Check protects the Firebase path. The route indicator reports the processing model when available.
+The established core baseline has 29 passing tests. Eight fictional comparison scenarios evaluate the combined workflow, not unaided model accuracy. Previous iPhone evidence covers reviewed briefs, persistence, confirmation/reopen history, PDF sharing and Files backup/restore. Real local inference and live ordinary Gemini fallback were recorded on the organizer project. On November 29, the entrant-funded own project passed App Check-protected Gemini connectivity, an iPhone build, and two actual iPhone 16 tests for local generation with cloud off and ordinary context-pressure hybrid fallback after consent, including consent reset. A further dedicated evaluation-credential hybrid check passed before that credential was revoked during the access review. No mocked model response or primary failure was used for the ordinary hybrid evidence.
 
-Prior summaries and follow-ups are included in inference only when comparison is enabled. Cloud consent discloses that prior-visit context can accompany the current notes. Local generation does not imply the entire application makes no network connections: Firebase initialization and App Check can communicate with their services.
+## Media and source
 
-## What was built during the contest
+Main English demonstration: https://youtu.be/dhCNSl4RlGE (approximately 2:44).
 
-The SwiftUI app, structured note-to-brief pipeline, Firebase AI Logic integration, consent controls, site and visit persistence, follow-up completion/reopen history, PDF export, backup recovery, optional cross-visit comparison, and automated verification were developed during the contest. The app builds on Apple platform frameworks and Firebase dependencies. AI coding assistance was used. Dependency licensing notices accompany the source.
+Optional genuine hybrid proof: https://www.youtube.com/watch?v=4HdksojeCDQ (approximately 1:17).
 
-## Evidence and limits
+Public MIT repository: https://github.com/Krishnarjun-Banoth/FieldBriefAI . Both videos show earlier actual execution with the organizer-funded temporary project. The own-project runtime was verified subsequently. Fictional data, human-reviewed output, synthesized narration, edited waits/navigation and privacy redactions are disclosed. Supplementary video review is not guaranteed.
 
-Previously verified on iPhone 16: real local inference, consent, saved visits after relaunch, completion/reopen history, Files backup/restore, and manually inspected PDF output. Eight fictional comparison scenarios matched expected application-level behavior in the final November 23 run. That result includes conservative validation and literal matching; it is not a claim that the raw model classified every case correctly. The established baseline had 28 passing core tests; the latest deadline-matching regression increased that to 29. The final recording retry also passed two selected iPhone tests: explicit summary editing and the real local two-visit walkthrough.
+## Work developed during the contest
 
-Live backend connectivity passed November 27 using the organizer-funded temporary project: App Check exchange and a minimal synthetic Gemini 3.5 Flash Lite request through Firebase AI Logic both returned HTTP 200. Four targeted iPhone tests then passed: consent cancellation, real local generation with cloud off, direct live Gemini after consent, and save-before-confirm comparison. A separate ordinary-hybrid test passed under synthetic high-token input with the real local model initially available, returning the Gemini route without a forced-cloud flag or mocked model. This is one stress case, not a broad fallback reliability benchmark. The organizer confirmed that temporary projects are deleted after November 30, cannot be extended and have no separate evaluation arrangement. Source/local operation remains independently available; configured judge cloud access is not certified.
+The SwiftUI app, Firebase integration, structured briefs, consent, sites and visits, evidence-based follow-up review, completion/reopen history, PDF export, backup recovery and automated checks were developed during the contest with AI coding assistance. Standard Apple frameworks and Firebase dependencies are attributed and licensed in the repository.
 
-No field-user impact study has been completed. English completion guards deliberately suppress uncertain or mixed positive/future notes; manual completion remains available. The app is a prototype, without team sync, authentication, or automatic cloud history backup. Models can invent or misunderstand content; summaries, owners, dates and decisions need human review. This is not a production reliability claim.
+## Current judge-access limitation
 
-## Publication gates
+The entrant now funds its own Firebase project, independent of the organizer project expiring after November 30, and intends to maintain it through the end of judging. Future availability remains subject to credits, quotas, caps and operations. There is no TestFlight/App Store build or independently observed judge installation. Source review/build instructions are available, but runtime requires a compatible iPhone, Apple signing and authorized Firebase configuration/App Check. Judges should not fund a separate paid backend. No Firebase configuration, production API key, live project secret or attestation token is included in the saved form.
 
-Before final submission: approve public repository visibility; supply the public English YouTube video (at most 3 minutes); confirm usable judge access through the judging close; complete founder eligibility/ownership attestations and final Devpost submission.
+TestFlight is not explicitly mandatory and development debug tokens are accepted by the official rules. This does not establish that the current source-only configuration-dependent arrangement meets unrestricted evaluation availability. Video-only judging discretion does not waive that requirement. Founder review is considering submission with this clearly disclosed risk; no promise is made that a later distribution link or repository change will be accepted after the deadline.
+
+## Other limits
+
+No field-user impact study, broad model-quality benchmark, team sync, automatic cloud history backup, TestFlight distribution, Release App Attest validation or different-physical-device migration is claimed. Model output needs human review; uncertain completion candidates remain open. This is an evaluation prototype, not a production reliability claim.

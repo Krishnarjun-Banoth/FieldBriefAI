@@ -1,76 +1,33 @@
-# Current submission status — November 27 evening
+# FieldBrief AI — final submission review, November 29, 2026
 
-Founder approved revised video, public publication, contest submission, and the upload/final declarations. The English video is published at https://youtu.be/dhCNSl4RlGE (YouTube displays 2:44; source export 163.51 seconds). YouTube processing and copyright checks completed with no issues. Devpost story and judge instructions are saved; final submission confirmation is not yet observed.
+Status: prepared draft, not submitted. The founder has accepted considering submission tonight with an explicitly disclosed access limitation, and requested a final audit before proceeding. This checklist supersedes older preparation notes.
 
-Core evidence: 29 passing tests; real local, live Gemini and one genuine hybrid stress case; two latest iPhone capture tests passed. Existing normal history matched its private baseline after capture. Broader field validation and release attestation are not claimed.
+## Completed
 
-Organizer reply: Sprint 3 projects are deleted after November 30, with no extensions or separate judge arrangement. Independent judge cloud access is not certified. Public copy must preserve this limitation. No personal billing changes.
+- [x] iOS app uses Firebase AI Logic for actual on-device Apple Foundation Models inference and consent-controlled Gemini fallback. No no-config Apple SDK bypass remains.
+- [x] App Check is configured; private development attestation used in verified tests. Release App Attest is not claimed as verified.
+- [x] Entrant-owned backend: App Check and bounded Gemini request succeeded November 29.
+- [x] Own-project iPhone 16 build passed; two tests passed for local generation with cloud off and ordinary context-pressure hybrid fallback, including explicit consent and consent reset.
+- [x] A separately registered evaluation credential passed one real ordinary-hybrid test. It was subsequently revoked; this remains historical execution evidence, not currently supplied judge access.
+- [x] Established baseline: 29 core tests passed; eight synthetic comparison scenarios evaluated the combined application, not raw model accuracy.
+- [x] Public MIT source, dependency attribution, runtime integration, setup instructions and bounded test evidence are present.
+- [x] Main English video published; approximately 2:44, within three minutes. Optional technical video approximately 1:17 is linked as supplementary evidence.
+- [x] Three screenshots depict the real app with fictional maintenance data and no visible secrets.
+- [x] Draft covers the audience, problem, feature workflow, hybrid architecture, human confirmation, work developed during the contest, AI coding assistance and limitations.
+- [x] Saved submission fields contain no Firebase configuration, production API keys or App Check secrets. No TestFlight link is claimed.
 
-The dated notes below record earlier checkpoints; this current status supersedes stale pending/approval lines.
+## Remaining limitations and decisions
 
----
+- [ ] Ready-to-install judge build or independently verified judge installation. Source builds need Xcode, Apple signing and authorized Firebase configuration; a clean clone does not generate briefs by itself. The entrant funds its own backend; judges should not enable personal billing.
+- [ ] Unrestricted evaluation availability throughout judging is not certified. A passing own-project test is not a guarantee of future credit, quota or uptime.
+- [ ] Final founder review and actual Devpost submission confirmation.
 
-# #BuildHybridAI 2026 — Remaining submission gates
+TestFlight is not explicitly required. The official rules accept development App Check debug tokens, but forbid production API keys and live project secrets in submission materials. Hosted/test-build access is encouraged, and the rules also impose evaluation-availability requirements. Judges can choose video-only review; that discretion is not a waiver of the availability requirement. Do not assume a later TestFlight link or post-deadline repository changes will be evaluated without written permission.
 
-Deadline: November 30 at 2 PM Pacific / December 1 at 3:30 AM India time.
-Official source: https://firebasehybridaihackathon.devpost.com/rules
+## Timing and sources
 
-## Implemented and checked
+Submission deadline: November 30, 2 PM Pacific / December 1, 3:30 AM IST. Judging ends December 16, 2 PM Pacific / December 17, 3:30 AM IST.
 
-- [x] Local Firebase AI Logic generation and cloud-consent UI implemented; earlier iPhone verification recorded.
-- [x] Saved sites, visit history, completion notes and reopen events implemented.
-- [x] PDF sharing and Files backup/restore implemented; earlier phone verification recorded.
-- [x] 19 core tests pass on November 22.
-- [x] Expanded backup/recovery/site-isolation regression passes on November 22.
-- [x] Source/document credential-pattern scan passes; private Firebase configuration excluded from publishing.
+[Official rules](https://firebasehybridaihackathon.devpost.com/rules) · [Official FAQ](https://firebasehybridaihackathon.devpost.com/details/faqs)
 
-## Still required or unproven
-
-- [x] Fresh iPhone non-cloud UI regression: 5 tests passed, zero failures on November 22; Gemini excluded. PDF export retains earlier evidence rather than a fresh test today.
-- [ ] Successful Gemini call and actual hybrid fallback, with route and consent evidence.
-- [ ] Working judge access free of charge through December 16; temporary sprint access alone does not establish this.
-- [ ] Public source repository, license, setup instructions, dependency attribution, and summary of work created during the contest.
-- [ ] Public English demonstration video, within the rules’ length requirement.
-- [ ] Final Devpost fields and submission before deadline.
-- [ ] Founder eligibility and ownership attestations.
-
-## Score evidence, beyond eligibility
-
-- [ ] Small synthetic model evaluation: commitment recall, invented facts, owner/deadline accuracy, route and latency. Parser tests alone are not model-quality evidence.
-- [ ] Real field-user feedback and corrections, with permission to quote any results.
-- [x] Optional cross-visit comparison implemented; one real on-device positive case passed. Broader negative/ambiguous model evaluation remains open.
-
-Publishing, final submission, billing changes, and contacting others require the applicable user authorization. Continue local reversible preparation within the authorized scope.
-
-## Day 1 readiness review — November 25
-
-- Fresh core suite passed, 28 tests and zero failures. The prior November 23 iPhone run passed eight local comparison scenarios and a separate save-and-confirm check. No new physical-device run was performed today.
-- The source and documentation credential-pattern scan found no obvious matches. Exclude the private local Firebase configuration and all build output from any public package. Review the exact export before publishing. The local project includes an MIT license and a README. No public repository or judge build was verified.
-- Devpost confirmed the quota request rolls into Sprint 3. No allocation email was found in the CHIMJA inbox during this review. Allocation decisions are due November 27. The existing project's last live Gemini test returned a free-tier access error.
-- If Sprint 3 access arrives, verify a direct Gemini call with fictional notes, then separately test the ordinary hybrid route with local inference unavailable and explicit consent. Capture the route indicator in each test. Verify durable free judge access independently through the judging close, December 17 at 3:30 AM IST.
-- The revised two-visit demo outline is ready for internal recording. Its cloud segment depends on live evidence. Public video, public repository, final testing instructions and Devpost submission remain open.
-
-## Final readiness pass — November 27
-
-- Fresh simulator build succeeded with Firebase iOS SDK pinned to 12.19.3. Fresh 28 core tests passed with zero failures; standalone corrupt-history recovery and credential-pattern checks passed.
-- Sprint 3 account delivery received and login succeeded. The assigned project is accessible. The Firebase setup screen reports existing Cloud billing and would attach Firebase under Blaze. No personal billing was linked and setup was paused for the founder's specific organizer-funded-project decision. No successful live Gemini call has been established.
-- The account email says access lasts about four days and resources are deleted afterward; exact expiration and numeric quota are unspecified. This is not durable access through judging close (December 17, 03:30 IST).
-- Internal final submission text and judge instructions are in FINAL_SUBMISSION.md and JUDGE_ACCESS.md. Dependency versions and available upstream licenses are included locally. Demo recording/publication and final Devpost submission remain open.
-- Public repository, public video and final submission require founder approval. No push or publication performed in this pass.
-
-### Sprint 3 follow-through
-
-- [x] Organizer-funded-only use approved; personal billing unchanged.
-- [x] Firebase project, matching iOS configuration, Gemini Developer API and enforced App Check configured; optional Analytics and AI monitoring disabled.
-- [x] App Check exchange and minimal live Gemini 3.5 Flash Lite request through Firebase AI Logic returned HTTP 200.
-- [x] App-level ordinary hybrid fallback verified on iPhone 16 under synthetic high-token input, without forced-cloud flag; separate real local, consent, live Gemini, and confirmation checks passed.
-- [ ] Durable free judge access. Supplied account/project lifetime remains about four days, exact quota/expiration unspecified.
-- [x] Explicit opt-in gate added to live-cloud UI tests to prevent routine suites from sending cloud requests.
-
-
-### Founder review gate
-
-- Final private video must be reviewed before upload; no upload or submission is authorized by its preparation.
-- Clean capture retry: two actual iPhone tests passed; normal history matched its private baseline afterward.
-- Live hybrid stress proof is separate from the illustrative maintenance walkthrough. Human-reviewed text is not presented as untouched model output.
-- Judge cloud access through the full judging window remains unresolved. Do not imply temporary credentials guarantee durable evaluation access.
+No new app features or paid inference calls are needed for this audit. Keep the entrant's ₹1,000 experimental project cap and auto-reload off; the cap can have delayed overages. Final submission status changes only after the actual confirmation is observed.

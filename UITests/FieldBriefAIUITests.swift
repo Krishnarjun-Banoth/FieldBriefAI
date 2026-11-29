@@ -24,10 +24,34 @@ final class FieldBriefAIUITests: XCTestCase {
         XCTAssertEqual(app.switches["cloudFallbackToggle"].value as? String, "0")
     }
 
+    func testUnconfiguredBuildBlocksCloudGeneration() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-showSampleNotes"]
+        app.launch()
+        guard app.staticTexts["Cloud setup needed"].waitForExistence(timeout: 5) else {
+            throw XCTSkip("This check requires a clean build without a Firebase plist.")
+        }
+        app.buttons["Demo notes"].tap()
+        XCTAssertFalse(app.buttons["generateButton"].isEnabled, "Missing Firebase setup must block local inference too.")
+        let toggle = app.switches["cloudFallbackToggle"]
+        for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+        toggle.tap()
+        let consent = app.alerts["Allow Gemini cloud fallback?"]
+        XCTAssertTrue(consent.waitForExistence(timeout: 3))
+        consent.buttons["Allow cloud fallback"].tap()
+        let generate = app.buttons["generateButton"]
+        for _ in 0..<5 where !generate.isHittable { app.swipeUp() }
+        XCTAssertTrue(generate.exists)
+        XCTAssertFalse(generate.isEnabled, "Missing Firebase configuration must block cloud generation.")
+    }
+
     func testOnDeviceGenerationWithSyntheticNotes() throws {
         let app = XCUIApplication()
         app.launchArguments.append("-showSampleNotes")
         app.launch()
+        if app.staticTexts["Cloud setup needed"].exists {
+            throw XCTSkip("Real on-device inference requires Firebase configuration in the contest build.")
+        }
         guard app.staticTexts["On-device model ready"].waitForExistence(timeout: 8) else {
             let status = app.staticTexts.matching(
                 NSPredicate(format: "label CONTAINS[c] %@", "Apple Intelligence")
@@ -134,9 +158,24 @@ final class FieldBriefAIUITests: XCTestCase {
         for site in sites {
             app.buttons["sitePicker"].tap()
             XCTAssertTrue(app.staticTexts["2 visits · 2 open follow-ups"].waitForExistence(timeout: 5))
-            app.buttons["savedSite-\(site)"].tap()
+            let savedSite = app.buttons["savedSite-\(site)"]
+            savedSite.tap()
+            let detail = app.buttons["Use this site"]
+            if !detail.waitForExistence(timeout: 5) {
+                // The list can still be settling after its count label appears.
+                savedSite.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.5)).tap()
+            }
+            guard detail.waitForExistence(timeout: 5) else {
+                XCTFail("The saved site detail did not open after relaunch.")
+                return
+            }
             let rows = app.buttons.matching(identifier: "savedVisitRow")
-            XCTAssertEqual(rows.count, site == sites[0] ? 2 : 1)
+            let expectedRows = site == sites[0] ? 2 : 1
+            let loaded = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in rows.count == expectedRows }, object: nil)
+            guard XCTWaiter.wait(for: [loaded], timeout: 8) == .completed else {
+                XCTFail("Saved visits were not visible in the opened site detail.")
+                return
+            }
             XCTAssertTrue(app.staticTexts["Check the service log"].exists)
             app.buttons.matching(identifier: "Mark complete").firstMatch.tap()
             if site == sites[0] {

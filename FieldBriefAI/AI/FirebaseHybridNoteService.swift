@@ -27,6 +27,9 @@ struct FirebaseHybridNoteService: BriefAIProcessing {
 
     func generate(note: String, allowCloud: Bool, visitContext: String?) async throws -> GeneratedBrief {
         let validated = try PromptBuilder.validatedNote(note)
+        guard AppConfiguration.isFirebaseReady else {
+            throw BriefProcessingError.missingFirebaseConfiguration
+        }
         let prompt = PromptBuilder.makePrompt(note: validated, visitContext: visitContext)
         let localModel = FirebaseAI.SystemLanguageModel.default
 
@@ -67,12 +70,7 @@ struct FirebaseHybridNoteService: BriefAIProcessing {
                 return GeneratedBrief(document: try BriefParser.parse(response.content, notes: validated), route: .onDevice)
             }
 
-            // Keep the prototype usable before a local Firebase configuration is installed.
-            let session = FoundationModels.LanguageModelSession()
-            let response = try await session.respond(to: prompt, options: FoundationModels.GenerationOptions(
-                sampling: visitContext == nil ? nil : .greedy,
-                maximumResponseTokens: visitContext == nil ? nil : 1_200))
-            return GeneratedBrief(document: try BriefParser.parse(response.content, notes: validated), route: .onDevice)
+            throw BriefProcessingError.missingFirebaseConfiguration
         case .blocked:
             throw BriefProcessingError.onDeviceUnavailable
         }

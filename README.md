@@ -4,7 +4,7 @@ An iPhone prototype for maintenance teams returning to customer sites: turn fiel
 
 **On-device generation is the default. Gemini cloud fallback requires explicit opt-in.** With Firebase configured, local generation uses Apple Foundation Models through Firebase AI Logic.
 
-> Verification status — November 27, 2026: on-device generation and the main visit workflow have been exercised on an iPhone 16. Live Gemini generation and ordinary hybrid fallback under synthetic high-token input passed on the iPhone using the organizer-funded temporary project. This is a development prototype, not a production release. See the verification table below for the scope of each check.
+> Verification status — November 29, 2026: the entrant-owned Firebase project passed App Check-protected Gemini connectivity and two actual iPhone 16 tests: real local generation with cloud off and ordinary hybrid Gemini fallback after explicit consent under synthetic context pressure. Consent reset after relaunch. This is a development prototype, not a production release. Private judge configuration and independent installation still need arranging; see Docs/JUDGE_ACCESS.md.
 
 ## Main workflow
 
@@ -23,11 +23,11 @@ Optional cross-visit comparison uses the selected site’s latest summary and up
 The runtime integration is in `FieldBriefAI/AI/FirebaseHybridNoteService.swift`:
 
 - **Cloud off, Firebase configured:** a Firebase AI Logic on-device session uses Apple Foundation Models. This branch does not construct a Gemini generation session.
-- **Cloud off, Firebase missing:** the prototype can use Apple Foundation Models directly. This setup is useful locally but does not demonstrate Firebase runtime integration for judging.
+- **Firebase missing:** AI generation is blocked. The contest build does not call Apple models directly; all real inference must use Firebase AI Logic. Existing history and reports remain accessible.
 - **Cloud on:** after the consent dialog is accepted, a Firebase hybrid session uses Apple Foundation Models as primary and Gemini 3.5 Flash-Lite as secondary. Firebase configuration and usable cloud quota are required.
 - **Local model unavailable, cloud off:** generation is blocked with availability information; it does not silently send notes to the cloud.
 
-Cloud fallback defaults to off on a fresh app launch. The hybrid result banner uses the response's model version to identify its source. Enabling fallback does not guarantee that a particular request uses Gemini. The cloud route and ordinary hybrid fallback passed the November 27 targeted iPhone checks. This does not establish broad model accuracy or access after the temporary project expires.
+Cloud fallback defaults to off on a fresh app launch. The hybrid result banner uses the response's model version to identify its source. Enabling fallback does not guarantee that a particular request uses Gemini. The cloud route and ordinary hybrid fallback passed the November 27 targeted iPhone checks. The same local and ordinary hybrid flows also passed on the entrant-owned funded project on November 29. This does not establish broad model accuracy or guarantee future availability.
 
 Debug-only UI fixtures generate synthetic briefs for persistence tests. They are not evidence of real AI output quality and are excluded from Release builds. The debug cloud-only test mode still requires consent and is separate from testing genuine hybrid fallback.
 
@@ -54,7 +54,7 @@ Debug-only UI fixtures generate synthetic briefs for persistence tests. They are
 
 1. Install the required development tools. Run `xcodegen generate`, open `FieldBriefAI.xcodeproj`, and select your signing team.
 2. For Firebase-backed testing, register the iOS app in a separate Firebase project and place its downloaded configuration at `FieldBriefAI/Configuration/GoogleService-Info.plist`. This path is ignored by version control.
-3. Configure Firebase AI Logic with the Gemini Developer API and register the app for App Check. Keep the project on Spark for no-cost work; do not enable billing to work around a quota error.
+3. Configure Firebase AI Logic with the Gemini Developer API and register the app for App Check. The entrant funds the verified evaluation backend. Judges should not enable personal billing; arrange private authorized configuration and App Check registration with the entrant. An independently configured project has its own pricing and quota requirements.
 4. Debug builds use the App Check debug provider. Register the locally generated token in Firebase Console, keeping both token and diagnostic logs private. Release builds select App Attest and require matching Apple capability/entitlements and Firebase registration; Release attestation has not been verified end to end.
 5. Build and run on the supported iPhone. Confirm the on-device model is ready, leave fallback off, and generate a brief from synthetic notes.
 6. Test Gemini separately after confirming free quota is available and explicitly enabling cloud fallback. Record whether the result actually came from Gemini. A working local result does not verify cloud access.
@@ -105,15 +105,15 @@ These are scoped checks, not a claim that every feature or edge case is validate
 - Reports are not immutable audit records: saved briefs can be edited, while completion/reopening events preserve their history.
 - No team sync, automatic cloud history backup, field-user impact study, TestFlight distribution or release-attestation verification is claimed.
 - Different-device migration remains unverified.
-- Organizer-funded Sprint 3 projects are deleted after November 30. On November 27 the organizer confirmed they cannot be extended and there is no separate judge arrangement. Independent judge cloud access is not certified. No personal billing is enabled by this project.
+- Organizer-funded Sprint 3 projects are deleted after November 30. On November 27 the organizer confirmed they cannot be extended and there is no separate judge arrangement. The entrant-owned funded backend passed real iPhone hybrid checks on November 29 and is independent of this temporary project. Private judge provisioning and independent installation remain unverified.
 
 ## Demo and judge setup
 
 [Watch the approved English demonstration (2:44 on YouTube)](https://youtu.be/dhCNSl4RlGE).
 
-The video shows real on-device inference with reviewed output and a separate genuine Firebase AI Logic hybrid stress case. It uses fictional maintenance data, synthetic narration and edited navigation/waits. Temporary project credentials are never distributed. The source and local Apple path remain available independently of that temporary backend; the direct Apple path without Firebase config is not Firebase runtime evidence.
+The video shows real on-device inference with reviewed output and a separate genuine Firebase AI Logic hybrid stress case. It uses fictional maintenance data, synthetic narration and edited navigation/waits. Temporary project credentials are never distributed. The source and saved-history features remain available independently of that temporary backend. Real local generation requires a privately configured, authorized Firebase project and runs through Firebase AI Logic. No no-configuration AI bypass is provided.
 
-See [judge setup and limitations](Docs/JUDGE_ACCESS.md), [dependency versions/licenses](Docs/DEPENDENCIES.md), and [test evidence](Docs/BUILD_STATUS.md). The founder approved public source/video publication and contest submission on November 27. Devpost submission status is recorded in the checklist once its confirmation is observed.
+See [judge setup and limitations](Docs/JUDGE_ACCESS.md), [dependency versions/licenses](Docs/DEPENDENCIES.md), and [test evidence](Docs/BUILD_STATUS.md). The source and videos were previously published with founder approval. Final submission remains on hold pending private judge provisioning and founder approval. This revision includes the Firebase-only inference compliance correction.
 
 ## References
 

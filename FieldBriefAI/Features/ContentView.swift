@@ -265,7 +265,7 @@ struct ContentView: View {
                     .font(.subheadline.weight(.semibold))
                 Text(AppConfiguration.isFirebaseReady
                      ? "Ready to use Firebase AI Logic once App Check is configured."
-                     : "Firebase setup and App Check are required for Gemini cloud fallback.")
+                     : "Firebase setup is required for AI generation. Saved visits remain available.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

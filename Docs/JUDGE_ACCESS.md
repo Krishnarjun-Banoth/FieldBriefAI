@@ -1,4 +1,4 @@
-# Judge setup and access — source/local available; independent cloud not certified
+# Judge setup and access — entrant-owned backend verified
 
 Supported target: iPhone with iOS 26+ and Apple Intelligence supported, enabled, and downloaded; English interface. Development evidence used iPhone 16 / iOS 26.5 and Xcode 27.1 RC. Simulator UI runs do not prove real on-device inference.
 
@@ -7,7 +7,7 @@ Supported target: iPhone with iOS 26+ and Apple Intelligence supported, enabled,
 1. Clone the public source repository. Founder approved publication on November 27. Install Xcode and XcodeGen. Run `xcodegen generate` and select your development team in Xcode for the app and test targets.
 2. For the Firebase AI Logic runtime path, add your Firebase iOS configuration privately at `FieldBriefAI/Configuration/GoogleService-Info.plist` (create the folder if needed), for bundle ID `com.chimja.fieldbriefai`. Rerun XcodeGen after adding it.
 3. Configure Firebase AI Logic and App Check using an authorized project. Debug builds use debug attestation; register the generated token privately in Firebase Console. Do not post credentials or tokens in the repository or submission. Release App Attest is not verified by the Debug test evidence.
-4. Keep personal billing disabled for no-cost testing. If Gemini is not available, local processing still works on a ready physical device; the cloud failure must be reported honestly. Without Firebase config, the direct Apple fallback is available but does not establish Firebase runtime integration.
+4. The entrant now funds an independent Firebase project, `chimja-fieldbriefai`. On November 29, both real local generation with cloud off and ordinary Gemini fallback after explicit consent passed on iPhone 16 using this project. Judges should not enable personal billing to evaluate this entry. Firebase configuration and App Check registration are required for a judge build; arrange authorized private provisioning with the entrant. No credentials are embedded in public source. Without Firebase configuration, generation is blocked; saved-history features remain accessible.
 5. Run core tests with `swift test --build-system native`. Run UI checks selectively; cloud tests make real calls when enabled.
 
 ## Review task
@@ -20,9 +20,15 @@ Devpost Credits confirmed that Sprint 3 accounts/projects are deleted after Mond
 
 [Approved video demonstration](https://youtu.be/dhCNSl4RlGE).
 
-No TestFlight/App Store build or durable configured Gemini judge backend is supplied. With no Firebase plist the direct Apple path is available on a ready device; this path does not establish Firebase integration. To exercise Firebase at runtime, add an authorized Firebase configuration and App Check setup as above. Free-tier eligibility must be verified for that project; do not enable personal paid billing. We do not promise cloud access throughout judging from the temporary project.
+## Current judging arrangement — November 29 update
 
-Never distribute the temporary login or debug token. Source setup requiring a judge's project is a documented limitation, not a claim of unrestricted ready-to-run cloud access.
+The entrant-owned project is active with paid Gemini access, ₹500 prepaid credit at setup, auto-reload off, and a ₹1,000 experimental monthly project cap. Two iPhone tests passed on this project: actual on-device inference with cloud off and ordinary hybrid fallback after explicit consent, followed by consent reset after relaunch. The fallback input was synthetic context-pressure data; it is not a broad reliability benchmark. App Check remained enabled using a private registered development token.
+
+The organizer's temporary project is no longer required for the verified own-project flow. Both published videos accurately show earlier genuine execution on the organizer project; they are not recordings of the new backend. The entrant intends to maintain their own backend through December 16 at 2 PM Pacific (December 17 at 3:30 AM IST). Future availability is subject to credit, quotas, operational monitoring and the monthly cap; it is not guaranteed by one passing test. The cap resets monthly and can have delayed overages.
+
+No TestFlight/App Store distribution is supplied. Independent judge installation and private App Check provisioning are not yet verified. This source revision includes the Firebase-only inference compliance correction. Final submission remains on hold pending private judge provisioning and founder approval.
+
+Never publish the temporary login, own-project debug token, payment information, or private configuration. The source has a documented configuration requirement; a judge's self-provisioned paid account is not a substitute for entrant-provided access.
 
 ## Maintainer live-test safeguard
 

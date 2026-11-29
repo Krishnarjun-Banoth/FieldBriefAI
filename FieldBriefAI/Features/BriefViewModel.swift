@@ -38,7 +38,7 @@ final class BriefViewModel: ObservableObject {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-visitHistoryUITest") { return true }
         #endif
-        return !isGenerating && (!allowCloudFallback || AppConfiguration.isFirebaseReady) &&
+        return !isGenerating && AppConfiguration.isFirebaseReady &&
         ((try? PromptBuilder.validatedNote(notes)) != nil) &&
         (InferencePolicy.mode(localAvailable: localAvailable, cloudConsented: allowCloudFallback) != .blocked)
     }

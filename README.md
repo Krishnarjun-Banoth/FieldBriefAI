@@ -48,16 +48,16 @@ Debug-only UI fixtures generate synthetic briefs for persistence tests. They are
 - An Apple Intelligence-compatible physical device with Apple Intelligence enabled and its model ready for real on-device inference. Simulator UI tests do not establish physical-device inference behavior.
 - XcodeGen to generate the Xcode project from `project.yml`.
 - Swift Package Manager dependencies: `project.yml` pins Firebase Apple SDK 12.19.3, matching the verified development checkout.
-- For Firebase integration, your own Firebase project, Gemini Developer API setup, App Check registration, and an iOS app matching `com.chimja.fieldbriefai` (or consistently change the bundle ID).
+- Firebase iOS configuration, Gemini Developer API setup, App Check registration, and an iOS app matching `com.chimja.fieldbriefai`. Judges can request entrant-funded access as described in [judge setup](Docs/JUDGE_ACCESS.md); creating or funding a separate judge project is not required.
 
 ## Local setup
 
 1. Install the required development tools. Run `xcodegen generate`, open `FieldBriefAI.xcodeproj`, and select your signing team.
-2. For Firebase-backed testing, register the iOS app in a separate Firebase project and place its downloaded configuration at `FieldBriefAI/Configuration/GoogleService-Info.plist`. This path is ignored by version control.
+2. Judges: request the entrant-owned private configuration using [judge setup](Docs/JUDGE_ACCESS.md). Developers choosing an independent backend must register their own iOS app. Place the authorized configuration at `FieldBriefAI/Configuration/GoogleService-Info.plist`, then rerun `scripts/open_in_xcode.sh`. This path is ignored by version control. The script also installs the pinned Swift package resolution file.
 3. Configure Firebase AI Logic with the Gemini Developer API and register the app for App Check. The entrant funds the verified evaluation backend. Judges should not enable personal billing; arrange private authorized configuration and App Check registration with the entrant. An independently configured project has its own pricing and quota requirements.
 4. Debug builds use the App Check debug provider. Register the locally generated token in Firebase Console, keeping both token and diagnostic logs private. Release builds select App Attest and require matching Apple capability/entitlements and Firebase registration; Release attestation has not been verified end to end.
 5. Build and run on the supported iPhone. Confirm the on-device model is ready, leave fallback off, and generate a brief from synthetic notes.
-6. Test Gemini separately after confirming free quota is available and explicitly enabling cloud fallback. Record whether the result actually came from Gemini. A working local result does not verify cloud access.
+6. Test Gemini separately on an authorized funded project or a project with verified free-tier eligibility, after explicitly enabling cloud fallback. Record whether the result actually came from Gemini. A working local result does not verify cloud access.
 
 The existing founder project has App Check registration and baseline enforcement configured. A fresh developer setup still needs its own valid configuration and App Check credentials. No credentials are shipped with the source.
 
@@ -94,7 +94,7 @@ For UI tests, generate the project and choose an available destination in Xcode'
 | Backup through Files | Empty and populated sample backups exported and restored into fresh isolated history on the same iPhone. |
 | Corrupt-history recovery | New source fix passed the isolated macOS regression. Not yet installed or tested through the iPhone UI. |
 | Different-device migration | Not verified. The simulator Files attempt did not complete, and a second physical iPhone was unavailable. |
-| Gemini and genuine hybrid fallback | November 27: real Gemini after consent passed on iPhone 16; ordinary hybrid session returned Gemini under synthetic high-token input with an available local model. No forced-cloud flag in the latter test. App Check enforced with private debug attestation. |
+| Gemini and genuine hybrid fallback | November 29: own-project backend App Check/Gemini request succeeded; two real iPhone tests passed for local inference with cloud off and ordinary hybrid fallback under synthetic context pressure after consent, including consent reset. No forced-cloud flag or mocked failure in the ordinary hybrid case. Development debug attestation used; broader accuracy and independent judge installation remain unverified. |
 | Release App Attest | Provider selected in code; Release runtime verification pending. |
 
 These are scoped checks, not a claim that every feature or edge case is validated. Persistence fixtures do not evaluate AI accuracy.

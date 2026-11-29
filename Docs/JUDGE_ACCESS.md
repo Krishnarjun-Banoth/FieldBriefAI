@@ -10,6 +10,18 @@ Supported target: iPhone with iOS 26+ and Apple Intelligence supported, enabled,
 4. The entrant now funds an independent Firebase project, `chimja-fieldbriefai`. On November 29, both real local generation with cloud off and ordinary Gemini fallback after explicit consent passed on iPhone 16 using this project. Judges should not enable personal billing to evaluate this entry. Firebase configuration and App Check registration are required for a judge build; arrange authorized private provisioning with the entrant. No credentials are embedded in public source. Without Firebase configuration, generation is blocked; saved-history features remain accessible.
 5. Run core tests with `swift test --build-system native`. Run UI checks selectively; cloud tests make real calls when enabled.
 
+## Private entrant-funded access handoff
+
+Contact the entrant at **krishnarjun@chimja.com** with your judging request. A private iOS Firebase configuration package is prepared locally for the entrant-owned project. It has not been publicly uploaded or distributed. Do not send passwords, payment details, or temporary organizer-account logins. No judge-owned paid project is required.
+
+1. Obtain the authorized private `GoogleService-Info.plist` from the entrant, put it in `FieldBriefAI/Configuration/`, and run `bash scripts/open_in_xcode.sh`. This regenerates the Xcode project and preserves the pinned package resolution.
+2. Select your development signing team for both app and UI-test targets. Keep the app bundle identifier `com.chimja.fieldbriefai`. Run a **Debug** build on a compatible iPhone. No app-user login is needed; Apple signing is a development prerequisite.
+3. Xcode's Debug output provides that installation's App Check token. Send only that token privately to the entrant for registration in the entrant-owned Firebase app. It is sensitive and must never be posted in a GitHub issue, screenshot, public page or repository. The entrant registers it; judges do not need Firebase administrator access.
+4. Once registration is confirmed, launch again and run the review task below. Permission for cloud fallback starts off. Short notes may complete locally even with fallback enabled; enabling permission is not a command to force Gemini.
+5. Report the visible error text privately if generation fails. Do not disable App Check, alter API-key restrictions or enable personal billing. Token registration, quotas and compatible-device readiness must be checked before assuming an app defect.
+
+This is a documented handoff procedure, not evidence that a judge has already installed the app. Private distribution and registration remain outstanding. There is no preinstalled/TestFlight build, and Release App Attest is not certified by the Debug checks. Public source alone is not a configured live demo.
+
 ## Review task
 
 Use fictional sites and notes. Save a first visit containing an open filter task; return to that site, enable comparison, and enter a clear filter-completion note. Review the brief and evidence, save the second visit, then explicitly confirm the candidate. Reopen the site and inspect history and the saved report. Try an uncertain note and confirm no follow-up is automatically closed. Export a private backup before any restore, because restore replaces history.
@@ -18,7 +30,7 @@ Use fictional sites and notes. Save a first visit containing an open filter task
 
 Devpost Credits confirmed that Sprint 3 accounts/projects are deleted after Monday, November 30; they cannot be extended and there is no separate evaluation arrangement. The organizer says judging access should use the entrant's own project and that judges are not required to run it. The recorded demonstration therefore preserves the actual live hybrid evidence, while the repository supplies the independently buildable local application and Firebase setup instructions.
 
-[Approved video demonstration](https://youtu.be/dhCNSl4RlGE).
+[Main product demonstration](https://youtu.be/dhCNSl4RlGE) and [optional 1:17 hybrid execution walkthrough](https://www.youtube.com/watch?v=4HdksojeCDQ).
 
 ## Current judging arrangement — November 29 update
 

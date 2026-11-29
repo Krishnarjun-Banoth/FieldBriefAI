@@ -127,3 +127,7 @@ Own-project build passed. Two real iPhone 16 tests passed, zero failures: local 
 ### Dedicated judge-access handoff — November 29
 
 A distinct, privately registered judge evaluation App Check token passed authentication. One physical iPhone 16 ordinary-hybrid test using this credential passed, zero failures: real primary model initially available, explicit consent, synthetic context-pressure Gemini fallback, and consent reset after relaunch. Evidence: private `Artifacts/own-project-device-nov29/JudgeHandoff.xcresult`. The initial device wait was caused by a locked phone; the test ran after unlock. The complete private testing field was saved and read back from Devpost; it contains entrant-owned Firebase configuration and the dedicated evaluation credential, not Google login or maintainer tokens. Independent judge installation has not been observed. Final submission remains on hold.
+
+### Rules correction after dedicated handoff test
+
+A fresh official-rules review found live project secrets prohibited in submission/testing fields, including private fields. The dedicated evaluation token was revoked and the Firebase configuration/token removed from the saved Devpost testing field. The successful test remains historical execution evidence; it does not establish an acceptable distribution method. Maintainer credentials and the working runtime were unchanged. A compliant installable build or explicit organizer-approved alternative remains an access gate; TestFlight has not been uploaded or approved.

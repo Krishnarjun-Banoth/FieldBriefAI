@@ -40,7 +40,7 @@ Debug-only UI fixtures generate synthetic briefs for persistence tests. They are
 - Firebase initialization and App Check may make network requests even with cloud inference off. Local generation is not a claim that the entire app makes no network connections.
 - No analytics or user-account flow is implemented. No follow-up messages are automatically sent.
 - AI output requires human review. Use fictional notes in demonstrations and testing.
-- Keep Firebase configuration and App Check debug tokens local and outside version control. Never include tokens or private logs in screenshots, source archives or public submission materials. A dedicated evaluation token and Firebase configuration are supplied only through Devpost's explicitly private judge-testing field.
+- Keep Firebase configuration and App Check debug tokens local and outside version control. Never include tokens or private logs in screenshots, source archives or public submission materials. The official rules also prohibit live project secrets in private submission/testing fields; no such token or configuration is supplied there.
 
 ## Development requirements
 

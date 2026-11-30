@@ -1,6 +1,6 @@
 # FieldBrief AI — submission summary and current access disclosure
 
-Status: Devpost draft prepared; final review requested before submission. No final submission confirmation has been observed.
+Status as of November 30: Devpost submission confirmed at https://devpost.com/software/chimja-fieldbriefai . The founder approved submission with the judge-access limitation explicitly disclosed.
 
 ## Project and audience
 
@@ -34,7 +34,7 @@ The SwiftUI app, Firebase integration, structured briefs, consent, sites and vis
 
 The entrant now funds its own Firebase project, independent of the organizer project expiring after November 30, and intends to maintain it through the end of judging. Future availability remains subject to credits, quotas, caps and operations. There is no TestFlight/App Store build or independently observed judge installation. Source review/build instructions are available, but runtime requires a compatible iPhone, Apple signing and authorized Firebase configuration/App Check. Judges should not fund a separate paid backend. No Firebase configuration, production API key, live project secret or attestation token is included in the saved form.
 
-TestFlight is not explicitly mandatory and development debug tokens are accepted by the official rules. This does not establish that the current source-only configuration-dependent arrangement meets unrestricted evaluation availability. Video-only judging discretion does not waive that requirement. Founder review is considering submission with this clearly disclosed risk; no promise is made that a later distribution link or repository change will be accepted after the deadline.
+TestFlight is not explicitly mandatory and development debug tokens are accepted by the official rules. This does not establish that the current source-only configuration-dependent arrangement meets unrestricted evaluation availability. Video-only judging discretion does not waive that requirement. The founder accepted submission with this clearly disclosed risk; no promise is made that a later distribution link or repository change will be accepted after the deadline.
 
 ## Other limits
 

@@ -1,6 +1,6 @@
 # FieldBrief AI — final submission review, November 29, 2026
 
-Status: prepared draft, not submitted. The founder has accepted considering submission tonight with an explicitly disclosed access limitation, and requested a final audit before proceeding. This checklist supersedes older preparation notes.
+Status as of November 30: submitted and confirmed on Devpost with founder approval and the evaluation-access limitation disclosed. This checklist supersedes earlier draft/hold checkpoints.
 
 ## Completed
 
@@ -20,7 +20,7 @@ Status: prepared draft, not submitted. The founder has accepted considering subm
 
 - [ ] Ready-to-install judge build or independently verified judge installation. Source builds need Xcode, Apple signing and authorized Firebase configuration; a clean clone does not generate briefs by itself. The entrant funds its own backend; judges should not enable personal billing.
 - [ ] Unrestricted evaluation availability throughout judging is not certified. A passing own-project test is not a guarantee of future credit, quota or uptime.
-- [ ] Final founder review and actual Devpost submission confirmation.
+- [x] Final founder review, approval of the disclosed access risk, and actual Devpost submission confirmation.
 
 TestFlight is not explicitly required. The official rules accept development App Check debug tokens, but forbid production API keys and live project secrets in submission materials. Hosted/test-build access is encouraged, and the rules also impose evaluation-availability requirements. Judges can choose video-only review; that discretion is not a waiver of the availability requirement. Do not assume a later TestFlight link or post-deadline repository changes will be evaluated without written permission.
 

@@ -113,7 +113,7 @@ These are scoped checks, not a claim that every feature or edge case is validate
 
 The video shows real on-device inference with reviewed output and a separate genuine Firebase AI Logic hybrid stress case. It uses fictional maintenance data, synthetic narration and edited navigation/waits. Temporary project credentials are never distributed. The source and saved-history features remain available independently of that temporary backend. Real local generation requires a privately configured, authorized Firebase project and runs through Firebase AI Logic. No no-configuration AI bypass is provided.
 
-See [judge setup and limitations](Docs/JUDGE_ACCESS.md), [dependency versions/licenses](Docs/DEPENDENCIES.md), and [test evidence](Docs/BUILD_STATUS.md). The source and videos were previously published with founder approval. Final submission remains on hold pending private judge provisioning and founder approval. This revision includes the Firebase-only inference compliance correction.
+See [judge setup and limitations](Docs/JUDGE_ACCESS.md), [dependency versions/licenses](Docs/DEPENDENCIES.md), and [test evidence](Docs/BUILD_STATUS.md). The source and videos were previously published with founder approval. The entry is submitted with the source-installation/configuration limitation explicitly disclosed. No TestFlight or independently installed judge build is claimed. This revision includes the Firebase-only inference compliance correction.
 
 ## References
 

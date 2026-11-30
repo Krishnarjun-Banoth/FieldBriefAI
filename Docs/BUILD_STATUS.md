@@ -131,3 +131,7 @@ A distinct, privately registered judge evaluation App Check token passed authent
 ### Rules correction after dedicated handoff test
 
 A fresh official-rules review found live project secrets prohibited in submission/testing fields, including private fields. The dedicated evaluation token was revoked and the Firebase configuration/token removed from the saved Devpost testing field. The successful test remains historical execution evidence; it does not establish an acceptable distribution method. Maintainer credentials and the working runtime were unchanged. A compliant installable build or explicit organizer-approved alternative remains an access gate; TestFlight has not been uploaded or approved.
+
+### Post-submission consistency review — November 30
+
+Devpost confirmed submission at https://devpost.com/software/chimja-fieldbriefai after the founder accepted the disclosed source-installation/configuration limitation. Earlier draft/hold notes above are historical, not the current submission state. This pass updates status documentation and prevents accidental Firebase diagnostic-log publication; no application code, paid inference call or additional runtime verification is introduced. No TestFlight or independently observed judge installation is claimed.

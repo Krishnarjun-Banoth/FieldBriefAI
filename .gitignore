@@ -14,3 +14,7 @@ FieldBriefAI/Configuration/GoogleService-Info.plist
 *.debugtoken
 
 Artifacts/
+
+# Firebase CLI diagnostics may contain authentication details.
+firebase-debug.log
+firebase-debug.*.log
